@@ -1,0 +1,7 @@
+Hpl.Sem.LeanLib.Table	Hpl/Sem/LeanLib.lean	the one value that hands the generated table to the executables as a Sem.LibTable
+Hpl.Sem.LeanLib.Table	Hpl/Check/OracleKey.lean	import all, so the cache key hashes the table's definitions
+Hpl.Sem.LeanLib.Table.Imports	Hpl/Sem/LeanLib/Table.lean	the generated import-all list the table's reflection needs
+Hpl.Sem.LeanLib.TableGen	Hpl/Sem/LeanLib/Table.lean	the table's generator
+Hpl.Sem.LeanLib.TableGen	Hpl/Check/OracleKey.lean	import all, so the cache key hashes the generator's definitions
+Hpl.Sem.LeanLib	Main.lean	the hpl executable passes the table into the pipeline
+Hpl.Sem.LeanLib	Hpl/Check/OracleKey.lean	import all, so the cache key hashes the table value

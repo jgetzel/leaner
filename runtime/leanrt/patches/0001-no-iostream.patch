@@ -1,0 +1,233 @@
+0001-no-iostream: Lean's runtime without std::cerr/std::cout/std::cin and without the std::ostringstream of functions every program reaches.
+
+Why: one reference to std::cerr from any linked runtime object (lean_io_result_show_error, the panic printer, ...) loads libc++'s
+iostream.cpp, whose static initializer keeps the standard streams and the whole locale (~200 kB, about a fifth of a stripped
+release binary); the ostringstream that lthread and the exception constructors build reaches the locale too
+.
+What it keeps: every message keeps its bytes and its stream. With sync_with_stdio (the default) std::cerr/std::cout write through to
+stdio's stderr/stdout and std::cin reads stdin with getc, so fputs/fprintf/fwrite on the same FILE, fflush(stdout) for cout.flush()
+(also the flush cin's tie did) and getchar for cin >> char do what they did. lean::sstream and throwable(sstream const &) are
+unchanged: libleancpp, compiled from the original header, shares their weak symbols. IO.timeit and IO.allocprof keep their
+streams (a program that calls them gets the locale back).
+Symbols it stops emitting: 0001-no-iostream.gone (inline and template copies; each user emits its own).
+
+--- a/src/runtime/debug.cpp
++++ b/src/runtime/debug.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2013 Microsoft Corporation. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -33,11 +37,7 @@
+ 
+ // LCOV_EXCL_START
+ void notify_assertion_violation(const char * fileName, int line, const char * condition) {
+-    std::cerr << "LEAN ASSERTION VIOLATION\n";
+-    std::cerr << "File: " << fileName << "\n";
+-    std::cerr << "Line: " << line << "\n";
+-    std::cerr << condition << "\n";
+-    std::cerr.flush();
++    std::fflush(stdout); std::fprintf(stderr, "LEAN ASSERTION VIOLATION\nFile: %s\nLine: %d\n%s\n", fileName, line, condition);
+ }
+ 
+ void enable_debug(char const * tag) {
+@@ -67,17 +67,19 @@
+     exit(1);
+ #else
+     for (;;) {
+-        if (std::cin.eof())
++        if (std::feof(stdin))
+             debuggable_exit();
+ #if !defined(LEAN_WINDOWS)
+-        std::cerr << "(C)ontinue, (A)bort/exit, (S)top/trap\n";
++        std::fflush(stdout); std::fputs("(C)ontinue, (A)bort/exit, (S)top/trap\n", stderr);
+ #else
+-        std::cerr << "(C)ontinue, (A)bort/exit, (S)top/trap, Invoke (G)DB\n";
++        std::fflush(stdout); std::fputs("(C)ontinue, (A)bort/exit, (S)top/trap, Invoke (G)DB\n", stderr);
+ #endif
+-        char result;
+-        std::cin >> result;
+-        if (std::cin.eof())
++        std::fflush(stdout);
++        int c;
++        do { c = std::getchar(); } while (c != EOF && std::isspace(c));
++        if (c == EOF)
+             debuggable_exit();
++        char result = static_cast<char>(c);
+         switch (result) {
+         case 'C':
+         case 'c':
+@@ -92,13 +94,12 @@
+ #if !defined(LEAN_WINDOWS)
+         case 'G':
+         case 'g': {
+-            std::cerr << "INVOKING GDB...\n";
+-            std::ostringstream buffer;
+-            buffer << "gdb -nw /proc/" << getpid() << "/exe " << getpid();
+-            if (system(buffer.str().c_str()) == 0) {
+-                std::cerr << "continuing the execution...\n";
++            std::fflush(stdout); std::fputs("INVOKING GDB...\n", stderr);
++            std::string buffer = "gdb -nw /proc/" + std::to_string(getpid()) + "/exe " + std::to_string(getpid());
++            if (system(buffer.c_str()) == 0) {
++                std::fflush(stdout); std::fputs("continuing the execution...\n", stderr);
+             } else {
+-                std::cerr << "ERROR STARTING GDB...\n";
++                std::fflush(stdout); std::fputs("ERROR STARTING GDB...\n", stderr);
+                 // forcing seg fault.
+                 debuggable_exit();
+             }
+@@ -106,7 +107,7 @@
+         }
+ #endif
+         default:
+-            std::cerr << "INVALID COMMAND\n";
++            std::fflush(stdout); std::fputs("INVALID COMMAND\n", stderr);
+         }
+     }
+ #endif
+--- a/src/runtime/exception.cpp
++++ b/src/runtime/exception.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2013 Microsoft Corporation. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -19,11 +23,11 @@
+ char const * throwable::what() const noexcept { return m_msg.c_str(); }
+ 
+ stack_space_exception::stack_space_exception(char const * component_name):
+-    m_msg((sstream() << "deep recursion was detected at '" << component_name << "' (potential solution: increase elaboration stack size using the `lean --tstack` flag). This flag can be set in the `weakLeanArgs` field of the Lake configuration. Further details are available in the Lean reference manual at " << LEAN_MANUAL_ROOT << "find/?domain=Verso.Genre.Manual.section&name=lake-config-toml").str()) {
++    m_msg(std::string("deep recursion was detected at '") + component_name + "' (potential solution: increase elaboration stack size using the `lean --tstack` flag). This flag can be set in the `weakLeanArgs` field of the Lake configuration. Further details are available in the Lean reference manual at " + LEAN_MANUAL_ROOT + "find/?domain=Verso.Genre.Manual.section&name=lake-config-toml") {
+ }
+ 
+ memory_exception::memory_exception(char const * component_name):
+-    m_msg((sstream() << "excessive memory consumption detected at '" << component_name << "' (potential solution: increase memory consumption threshold)").str()) {
++    m_msg(std::string("excessive memory consumption detected at '") + component_name + "' (potential solution: increase memory consumption threshold)") {
+ }
+ 
+ char const * heartbeat_exception::what() const noexcept {
+--- a/src/runtime/io.cpp
++++ b/src/runtime/io.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2018 Microsoft Corporation. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -71,7 +75,7 @@
+     object * err = io_result_get_error(r);
+     inc(err);
+     object * str = lean_io_error_to_string(err);
+-    std::cerr << "uncaught exception: " << string_cstr(str) << std::endl;
++    std::fflush(stdout); std::fputs("uncaught exception: ", stderr); std::fputs(string_cstr(str), stderr); std::fputc('\n', stderr); std::fflush(stderr);
+     dec_ref(str);
+ }
+ 
+@@ -1257,9 +1261,7 @@
+ #else
+     bool ok = std::rename(from_str, to_str) == 0;
+     if (!ok) {
+-        std::ostringstream s;
+-        s << from_str << " and/or " << to_str;
+-        object_ref out{mk_string(s.str())};
++        object_ref out{mk_string(std::string(from_str) + " and/or " + to_str)};
+         return io_result_mk_error(decode_io_error(errno, out.raw()));
+     }
+ #endif
+@@ -1290,9 +1292,7 @@
+     bool ok = syscall(SYS_renameat2, AT_FDCWD, from_str, AT_FDCWD, to_str, RENAME_NOREPLACE) == 0;
+ #endif
+     if (!ok) {
+-        std::ostringstream s;
+-        s << from_str << " and/or " << to_str;
+-        object_ref out{mk_string(s.str())};
++        object_ref out{mk_string(std::string(from_str) + " and/or " + to_str)};
+         return io_result_mk_error(decode_io_error(errno, out.raw()));
+     }
+ #endif
+--- a/src/runtime/mpz.cpp
++++ b/src/runtime/mpz.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2013 Microsoft Corporation. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -1149,4 +1153,4 @@
+ }
+ }
+ 
+-void print(lean::mpz const & n) { std::cout << n << std::endl; }
++void print(lean::mpz const & n) { std::fputs(n.to_string().c_str(), stdout); std::fputc('\n', stdout); std::fflush(stdout); }
+--- a/src/runtime/object.cpp
++++ b/src/runtime/object.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2018 Microsoft Corporation. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -132,7 +136,7 @@
+ static void panic_eprintln(char const * line, size_t size, bool force_stderr) {
+     if (force_stderr || g_exit_on_panic || should_abort_on_panic()) {
+         // If we are about to kill the process, we should skip the Lean stderr buffer
+-        std::cerr.write(line, size) << "\n";
++        std::fflush(stdout); std::fwrite(line, 1, size, stderr); std::fputc('\n', stderr);
+     } else {
+         io_eprintln(lean_mk_string_from_bytes(line, size));
+     }
+--- a/src/runtime/thread.cpp
++++ b/src/runtime/thread.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2013 Microsoft Corporation. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -117,11 +121,11 @@
+     imp(runnable const & p) {
+         pthread_attr_init(&m_attr);
+         if (int err = pthread_attr_setstacksize(&m_attr, m_thread_stack_size); err != 0) {
+-            throw exception((sstream() << "failed to set thread stack size: " << strerror(err)).str());
++            throw exception(std::string("failed to set thread stack size: ") + strerror(err));
+         }
+         std::unique_ptr<runnable> f = std::make_unique<runnable>(mk_thread_proc(p, get_max_heartbeat()));
+         if (int err = pthread_create(&m_thread, &m_attr, _main, f.get()); err != 0) {
+-            throw exception((sstream() << "failed to create thread: " << strerror(err)).str());
++            throw exception(std::string("failed to create thread: ") + strerror(err));
+         }
+         f.release();  // Now owned by thread_main
+     }
+--- a/src/runtime/uv/process.cpp
++++ b/src/runtime/uv/process.cpp
+@@ -1,3 +1,7 @@
++#include <cctype>
++#include <cstdio>
++#include <cstring>
++#include <string>
+ /*
+ Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -332,7 +336,7 @@
+         }
+     }
+     if (static_cast<stdio_mode>(cnstr_get_uint8(stdio_cfg.raw(), 0)) == stdio_mode::inherit) {
+-        std::cout.flush();
++        std::fflush(stdout);
+     }
+ 
+     std::vector<char *> argv;

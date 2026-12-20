@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+. "$1"; shift
+. "${BASH_SOURCE%/*}/link.sh"
+rt=1
+while :; do case ${1:-} in
+  --plain) extra=(); rel_cflags=(); shift ;;
+  --toolchain-rt) rt=; shift ;;
+  --lto=0) rt=; r=(); for f in "${rel_cflags[@]}"; do case $f in -flto=*) ;; *) r+=("$f") ;; esac; done; rel_cflags=("${r[@]}"); shift ;;
+  --cc=clang) compile=("${clang_compile[@]}"); shift ;;
+  --cc=gcc) compile=(gcc); shift ;;
+  *) break ;;
+esac; done
+[ -n "$rt" ] || { leanrt=; lto_ld=(); }
+lrt=(); [ -z "$leanrt" ] || lrt=("-L$leanrt")
+expand_args "$@"
+for a in "${expanded[@]}"; do [ "$a" != -c ] || exec "${compile[@]}" "${leanc_cflags[@]}" "$@" "${rel_cflags[@]}" "${extra[@]}"; done
+ld=()
+if ! partial_link "${expanded[@]}"; then
+  ld=("${lto_ld[@]}" "${rel_ld[@]}")
+  link_inputs "${expanded[@]}"
+  if [ ${#ins[@]} -gt 0 ]; then
+    hpl_closed "${ins[@]}" && exec "$link_cc" "$@" "${closed_ld[@]}" "${ld[@]}" "${link[@]}"
+    L=; LK=
+    grep -qaE 'initialize_(Lean|Lake)' "${ins[@]}" 2>/dev/null && L="-Wl,--start-group -lleancpp -lLean -Wl,--end-group"
+    grep -qaE 'initialize_Std' "${ins[@]}" 2>/dev/null && L="$L -lStd"
+    grep -qaE 'initialize_(Lake|LeanExport)' "${ins[@]}" 2>/dev/null && LK="-lLake -lLeanExport"
+    LDF="-L$T/lib/lean $L -Wl,--start-group -lInit -lleanrt -Wl,--end-group -Wl,-Bstatic -lc++ -lc++abi -Wl,-Bdynamic $LK -Wl,--as-needed -lgmp -luv -lssl -lcrypto -lpthread -ldl -lrt -Wl,--no-as-needed -Wl,--gc-sections -lm -ldl -pthread"
+    err=$(mktemp)
+    "$link_cc" "$@" "${lrt[@]}" $LDF "${ld[@]}" "${link[@]}" 2>"$err" && { rm -f "$err"; exit 0; }
+    rm -f "$err"
+  fi
+fi
+LEAN_CC=$self/bin/leaner-cc exec "$leanc_real" "$@" "${lrt[@]}" "${ld[@]}"

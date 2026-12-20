@@ -1,0 +1,22 @@
+name = "real2"
+defaultTargets = ["formula", "syncpull", "import", "json", "lift"]
+
+[[lean_exe]]
+name = "formula"
+root = "Formula"
+
+[[lean_exe]]
+name = "syncpull"
+root = "SyncPull"
+
+[[lean_exe]]
+name = "import"
+root = "Import"
+
+[[lean_exe]]
+name = "json"
+root = "Json"
+
+[[lean_exe]]
+name = "lift"
+root = "Lift"

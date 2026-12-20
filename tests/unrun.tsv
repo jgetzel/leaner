@@ -1,0 +1,169 @@
+tests/compile/AdoptLib.lean	library imported by Adopt, AdoptClosure and AdoptUnused
+tests/compile/AdoptLibB.lean	library imported by Adopt, AdoptClosure and AdoptUnused
+tests/compile/AppendCopyLib.lean	library imported by AppendCopy
+tests/compile/BvDecide.lean	input of BvDecideDrive
+tests/compile/CallbackFoldLib.lean	library imported by CallbackFold
+tests/compile/CloneLibMod.lean	library imported by CloneLibUse
+tests/compile/ClosedIOLib.lean	library imported by ClosedIO
+tests/compile/ClosedUniqueLib.lean	library imported by ClosedUnique
+tests/compile/ClosedWorldPure.lean	inputs of ClosedWorld and RtRecordsDrive
+tests/compile/ClosedWorldLean.lean	inputs of ClosedWorld and RtRecordsDrive
+tests/compile/ConstConvLib.lean	library imported by ConstConv
+tests/compile/ConvLib.lean	library imported by Conv
+tests/compile/Expect.lean	input of ExpectToolDrive
+tests/compile/ExpectAttr.lean	input of ExpectToolDrive and PassCacheDrive; its cost budgets are checked there
+tests/compile/HeldEntryLib.lean	library imported by HeldEntry
+tests/compile/HookArgLib.lean	library imported by HookArg
+tests/compile/HookFlowLib.lean	library imported by HookFlow
+tests/compile/ImplySeedIr.lean	run by OwnDrive
+tests/compile/JpContractIr.lean	run by OwnDrive
+tests/compile/OwnReuseIr.lean	run by OwnDrive
+tests/compile/OwnJpLent.lean	input of OwnDrive
+tests/compile/InitFoldLib.lean	library imported by InitFold
+tests/compile/KeepLib.lean	library imported by Keep and KeepLibDead
+tests/compile/LayoutOfLib.lean	library imported by LayoutOfUse
+tests/compile/LinConvLib.lean	library imported by LinConv
+tests/compile/Miss.lean	input of Report and ExpectToolDrive
+tests/compile/NoUnboxFwdLib.lean	library imported by NoUnboxFwdUse
+tests/compile/OneWalk.lean	input of OneWalkDrive
+tests/compile/OracleKeyIr.lean	run by OracleCacheDrive
+tests/compile/OracleSize.lean	input of OracleSizeDrive and OracleCacheDrive
+tests/compile/ParCand.lean	input of Report
+tests/compile/ParJoin.lean	input of ParJoinDrive
+tests/compile/PassCacheKeyIr.lean	run by PassCacheDrive
+tests/compile/PassCacheLib.lean	library imported by PassCacheUse
+tests/compile/PassCacheUse.lean	input of PassCacheDrive
+tests/compile/PinPathLib.lean	library imported by PinPath
+tests/compile/PlanarAdtMk.lean	library and module imported by PlanarAdt
+tests/compile/PlanarAdtLib.lean	library and module imported by PlanarAdt
+tests/compile/ReadEntryLib.lean	library imported by ReadEntry
+tests/compile/RefRegionLib.lean	library imported by RefRegion
+tests/compile/RtStoreKeyIr.lean	run by RtStoreDrive
+tests/compile/SemCases.lean	input of SemCheckDrive
+tests/compile/SpineLib.lean	library imported by Spine
+tests/compile/StoredPredicateCaller.lean	caller and library of StoredPredicateDrive
+tests/compile/StoredPredicateLib.lean	caller and library of StoredPredicateDrive
+tests/compile/TagResultLib.lean	library imported by TagResult
+tests/compile/UniqVar.lean	input of Report
+tests/compile/UniqueLib.lean	library imported by Unique
+tests/corpus/annotated/*	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/real/*	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/real2/*	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/SpectralNorm.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/BinaryTrees.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/HashMapBench.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/PersistentTree.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/ZipDot.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Tokenizer.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/ParserLoop.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Matmul.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Pipeline.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Sha256.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Prefix.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Fannkuch.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/QSort.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/corpus/lean/Parser.lean	corpus programs compiled by the corpus drivers (ci/cgen.sh, ci/check.sh, bootstrap) and named by the tests that read them
+tests/ffi/Callback.lean	input of CallbackDrive
+tests/ffi/ClosedLink.lean	input of ClosedLinkDrive
+tests/ffi/FfiCheck.lean	input of FfiDrive
+tests/ffi/FfiC.lean	inputs of FfiCDrive and FfiCMultiDrive
+tests/ffi/FfiCMulti.lean	inputs of FfiCDrive and FfiCMultiDrive
+tests/ffi/FfiCLib.lean	inputs of FfiCDrive and FfiCMultiDrive
+tests/ffi/FFI.lean	input of FfiDrive
+tests/ffi/InitUnboxed.lean	input of FfiDrive
+tests/ffi/Unboxed.lean	input of UnboxedDrive
+tests/ffi/game2/Game2.lean	input of Game2Drive
+tests/fuzz/Fuzz.lean	the hpl-fuzz generator, built by lake
+tests/fuzz/fuzz-failures/*	fuzz regression programs replayed from tests/fuzz/fuzz-seeds.tsv by ci/cgen.sh and the fuzz drivers
+tests/lake/*	separate lake project run by tests/lake/run.sh from ci/smoke.sh
+tests/reject/FromJson.lean	input of AllDrive
+tests/reject/Gaps.lean	input of AllDrive
+tests/reject/SharedEmpty.lean	input of AllDrive
+tests/reject/Thunks.lean	input of AllDrive
+tests/reject/m3/ExplainCmd.lean	input of M3Drive
+tests/reject/m3/editor/*	inputs of M3Drive
+tests/reject/m3/xmod/*	inputs of XUniqDrive and AllDrive
+tests/run/AllocModel.lean	input of AllocDrive
+tests/run/AllocThreads.lean	input of AllocDrive
+tests/run/Cliffs.lean	input of CliffsDrive
+tests/run/CloStructMain.lean	inputs of CloStructDrive
+tests/run/CloStruct.lean	inputs of CloStructDrive
+tests/run/CloStructLib.lean	inputs of CloStructDrive
+tests/run/Debug.lean	input of tests/run/debug.sh
+tests/run/ElemsOpenLib.lean	library and user of ElemsOpenDrive
+tests/run/ElemsOpenUse.lean	library and user of ElemsOpenDrive
+tests/run/FileIOExit.lean	inputs of FileIODrive, FileIOHandleDrive and FixedPlatDrive
+tests/run/FileIO.lean	inputs of FileIODrive, FileIOHandleDrive and FixedPlatDrive
+tests/run/FixedPlat.lean	input of FixedPlatDrive
+tests/run/FlatCloLib.lean	inputs of FlatCloDrive
+tests/run/FlatClo.lean	inputs of FlatCloDrive
+tests/run/FloatBits.lean	input of FloatBitsDrive
+tests/run/FoldrDeep.lean	input of FoldrDeepDrive
+tests/run/FreeStr.lean	input of FreeStrDrive
+tests/run/FuseModAB.lean	inputs of FuseModsDrive
+tests/run/FuseModB.lean	inputs of FuseModsDrive
+tests/run/FuseModA.lean	inputs of FuseModsDrive
+tests/run/fuse-shapes/*	input of FuseShapesDrive
+tests/run/fgame/*	inputs of FgameDrive
+tests/run/HandleMultiA.lean	inputs of FileIOHandleDrive
+tests/run/HandleMultiB.lean	inputs of FileIOHandleDrive
+tests/run/HandleLib.lean	inputs of FileIOHandleDrive
+tests/run/HandleLeak.lean	inputs of FileIOHandleDrive
+tests/run/HplStart.lean	input of HplStartDrive and ParHplRtDrive
+tests/run/inplace/*	inputs of InPlaceDrive
+tests/run/LayoutConstLib.lean	inputs of LayoutConstDrive
+tests/run/LayoutConst.lean	inputs of LayoutConstDrive
+tests/run/ManyStreams.lean	input of FileIOStdDrive
+tests/run/NoProc.lean	input of FileIODrive
+tests/run/NoTask.lean	input of TaskHplDrive
+tests/run/OpaqueRt.lean	input of OpaqueRtDrive
+tests/run/parallel/*	input of tests/run/tsan-hpl.sh and ParHplRtDrive
+tests/run/Par.lean	input of ParDrive, memcheck.sh and tsan.sh
+tests/run/ParNat.lean	input of ParHplLoopDrive, memcheck.sh and tsan-hpl.sh
+tests/run/ParNoAlloc.lean	input of ParHplLoopDrive
+tests/run/ParRt.lean	input of ParRtDrive
+tests/run/ParSched.lean	input of ParSchedDrive and tsan.sh
+tests/run/PlatClock.lean	input of FileIODrive
+tests/run/PlatTests.lean	input of FixedPlatDrive
+tests/run/ProjWriteMid.lean	inputs of ProjWriteDrive
+tests/run/ProjWriteLib.lean	inputs of ProjWriteDrive
+tests/run/ProjWrite.lean	inputs of ProjWriteDrive
+tests/run/ReachHello.lean	inputs of ReachDrive
+tests/run/ReachMulti.lean	inputs of ReachDrive
+tests/run/RecUpd.lean	input of RecUpdDrive
+tests/run/RtInitOwn.lean	inputs of RtInitOwn and RtInitOwnDrive
+tests/run/RtInitOwnM.lean	inputs of RtInitOwn and RtInitOwnDrive
+tests/run/RtInitOwnA.lean	inputs of RtInitOwn and RtInitOwnDrive
+tests/run/RtMsg.lean	input of LeanrtDrive
+tests/run/RtMultiLib.lean	inputs of RtMultiDrive
+tests/run/RtMulti.lean	inputs of RtMultiDrive
+tests/run/runtime-wall/*	input of OnceCopyDrive
+tests/run/Spec.lean	input of SpecDrive
+tests/run/SpecLib.lean	library imported by Spec
+tests/run/Stagger.lean	input of StaggerDrive
+tests/run/StdStreams.lean	input of FileIOStdDrive
+tests/run/StreamHandle.lean	input of FileIOHandleDrive
+tests/run/StructSumUaf.lean	inputs of tests/run/memcheck.sh
+tests/run/StructSum.lean	inputs of tests/run/memcheck.sh
+tests/run/SumElem.lean	input of SumElemDrive and RtRecordsDrive
+tests/run/TaskFiles.lean	inputs of TaskHplDrive and tsan-hpl.sh
+tests/run/TaskHpl.lean	inputs of TaskHplDrive and tsan-hpl.sh
+tests/run/TempFiles.lean	input of FileIOStdDrive
+tests/run/Thp.lean	input of ThpDrive
+tests/run/TtyLines.lean	input of FileIOStdDrive
+tests/run/TupHintRetLib.lean	library imported by TupHintRet
+tests/run/XModLib.lean	inputs of Copies308Drive and XUniqDrive
+tests/run/XModA.lean	inputs of Copies308Drive and XUniqDrive
+tests/run/XModB.lean	inputs of Copies308Drive and XUniqDrive
+tests/run/XModAB.lean	inputs of Copies308Drive and XUniqDrive
+tests/run/XMod.lean	inputs of Copies308Drive and XUniqDrive
+tests/shared/Closure.lean	sources shared by the drivers that name them
+tests/shared/ParPlanes.lean	sources shared by the drivers that name them
+tests/shared/Usize32.lean	sources shared by the drivers that name them
+tests/shared/Usize32Soa.lean	sources shared by the drivers that name them
+tests/shared/Cross32.lean	sources shared by the drivers that name them
+tests/shared/Usize32Nat.lean	sources shared by the drivers that name them
+tests/shared/ParViews.lean	sources shared by the drivers that name them
+tests/shared/Scalar.lean	sources shared by the drivers that name them
+tests/source-check/CModel.lean	input of SourceCheckDrive
+tests/source-check/plant/*	violations planted by SourceCheckDrive

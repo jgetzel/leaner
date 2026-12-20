@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+. "$1"; shift
+. "${BASH_SOURCE%/*}/link.sh"
+expand_args "$@"
+for a in "${expanded[@]}"; do
+  if [ "$a" = -c ]; then
+    for b in "${expanded[@]}"; do case $b in *.c.o.export) extra=(); break;; esac; done
+    exec "${compile[@]}" "$@" "${extra[@]}"
+  fi
+done
+if ! partial_link "${expanded[@]}"; then
+  link_closed "$link_cc" "${link[@]}"
+fi
+exec "$link_cc" "$@" "${link[@]}"

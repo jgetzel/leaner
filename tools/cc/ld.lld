@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+lld=$1; shift
+rp=()
+if [ -n "${NIX_LDFLAGS:-}" ]; then
+  dirs=(); for a in $NIX_LDFLAGS; do case $a in -L?*) dirs+=("${a#-L}");; esac; done
+  args=(); for a in "$@"; do case $a in @?*) [ -f "${a#@}" ] && while IFS= read -r l; do l=${l#\"}; args+=("${l%\"}"); done < "${a#@}";; *) args+=("$a");; esac; done
+  for a in "${args[@]}"; do case $a in -l?*) for d in "${dirs[@]}"; do [ -e "$d/lib${a#-l}.so" ] && { rp+=(-rpath "$d"); break; }; done;; esac; done
+fi
+exec "$lld" "${rp[@]}" "$@"

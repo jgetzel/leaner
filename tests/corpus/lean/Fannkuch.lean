@@ -1,0 +1,42 @@
+def fannkuch (n : Nat) : Int × Nat := Id.run do
+  let mut perm1 := Array.range n
+  let mut count := Array.replicate n 0
+  let mut flips := 0
+  let mut nperm := 0
+  let mut checksum : Int := 0
+  let mut r := n
+  while r > 0 do
+    while r != 1 do
+      count := count.set! (r - 1) r
+      r := r - 1
+    let mut perm := perm1
+    let mut f := 0
+    let mut k := perm[0]!
+    while k != 0 do
+      let mut i := 0
+      while 2 * i < k do
+        perm := perm.swapIfInBounds i (k - i)
+        i := i + 1
+      k := perm[0]!
+      f := f + 1
+    if f > flips then flips := f
+    checksum := if nperm % 2 == 0 then checksum + f else checksum - f
+    let mut more := true
+    while more do
+      if r == n then return (checksum, flips)
+      let p0 := perm1[0]!
+      for i in [0:r] do
+        perm1 := perm1.set! i perm1[i + 1]!
+      perm1 := perm1.set! r p0
+      count := count.set! r (count[r]! - 1)
+      if count[r]! > 0 then more := false else r := r + 1
+    nperm := nperm + 1
+  return (checksum, flips)
+
+def main (args : List String) : IO UInt32 := do
+  let n := (args.head?.bind String.toNat?).getD 9
+  let t0 ← IO.monoNanosNow
+  let (checksum, flips) := fannkuch n
+  let t1 ← IO.monoNanosNow
+  IO.println s!"{checksum}/{flips} {t1 - t0}"
+  return 0

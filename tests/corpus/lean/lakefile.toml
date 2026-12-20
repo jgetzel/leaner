@@ -1,0 +1,62 @@
+name = "bench"
+defaultTargets = ["nbody", "fannkuch", "parser_loop"]
+
+[[lean_exe]]
+name = "nbody"
+root = "NBody"
+
+[[lean_exe]]
+name = "parser"
+root = "Parser"
+
+[[lean_exe]]
+name = "sha256"
+root = "Sha256"
+
+[[lean_exe]]
+name = "hashmap"
+root = "HashMapBench"
+
+[[lean_exe]]
+name = "matmul"
+root = "Matmul"
+
+[[lean_exe]]
+name = "qsort"
+root = "QSort"
+
+[[lean_exe]]
+name = "binarytrees"
+root = "BinaryTrees"
+
+[[lean_exe]]
+name = "spectral"
+root = "SpectralNorm"
+
+[[lean_exe]]
+name = "persistent"
+root = "PersistentTree"
+
+[[lean_exe]]
+name = "tokenizer"
+root = "Tokenizer"
+
+[[lean_exe]]
+name = "prefix"
+root = "Prefix"
+
+[[lean_exe]]
+name = "pipeline"
+root = "Pipeline"
+
+[[lean_exe]]
+name = "zipdot"
+root = "ZipDot"
+
+[[lean_exe]]
+name = "fannkuch"
+root = "Fannkuch"
+
+[[lean_exe]]
+name = "parser_loop"
+root = "ParserLoop"

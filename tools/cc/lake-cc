@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+fallback=$1; shift
+. "${BASH_SOURCE%/*}/link.sh"
+expand_args "$@"
+if ! partial_link "${expanded[@]}"; then
+  for response in "${response_files[@]}"; do
+    case $response in
+      */leaner-cc/*/link.args)
+        profile=${response%/link.args}
+        [ -x "$profile/bin/leaner-cc" ] && [ -r "$profile/config.sh" ] || continue
+        . "$profile/config.sh"
+        link_closed "$fallback"
+        break
+        ;;
+    esac
+  done
+fi
+exec "$fallback" "$@"

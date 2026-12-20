@@ -1,0 +1,4 @@
+*.lean
+!NBody.lean
+!Fannkuch.lean
+!ParserLoop.lean

@@ -1,0 +1,2 @@
+Hpl/Base/Options.lean	Hpl.Spec.Flags	Knob, the -Z switch enumeration Options parses, is defined under Spec; moving it to Base changes the Spec module list that proofs and the statement lock read
+Hpl/Base/Target.lean	Hpl.Spec.Flags	Target.knobsOff lists Knobs; same Knob definition as Options

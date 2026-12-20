@@ -1,0 +1,3 @@
+EscapePlant.lean	plantedListed	unsafe	outside
+EscapePlant.lean	plantedDanger	implemented_by	dangerous
+EscapePlant.lean	plantedGone	unsafe	outside

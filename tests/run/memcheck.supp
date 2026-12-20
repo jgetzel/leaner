@@ -1,0 +1,10 @@
+{
+   lean-stdGenRef-initial-StdGen
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc
+   fun:lean_alloc_small_object_core
+   fun:l_mkStdGen
+   fun:*Init_Data_Random*initFn*
+   fun:runtime_initialize_Init_Data_Random
+}

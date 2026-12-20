@@ -1,0 +1,74 @@
+name = "real"
+defaultTargets = ["json", "regex", "interp", "dijkstra", "bytecodevm", "csv", "ray", "kruskal", "textstats", "deriv", "queens", "sim", "pretty", "rules"]
+
+[[lean_exe]]
+name = "json"
+root = "Json"
+
+[[lean_exe]]
+name = "regex"
+root = "Regex"
+
+[[lean_exe]]
+name = "interp"
+root = "Interp"
+
+[[lean_exe]]
+name = "dijkstra"
+root = "Dijkstra"
+
+[[lean_exe]]
+name = "bytecodevm"
+root = "BytecodeVM"
+
+[[lean_exe]]
+name = "csv"
+root = "Csv"
+
+[[lean_exe]]
+name = "ray"
+root = "Ray"
+
+[[lean_exe]]
+name = "kruskal"
+root = "Kruskal"
+
+[[lean_exe]]
+name = "textstats"
+root = "TextStats"
+
+[[lean_exe]]
+name = "deriv"
+root = "Deriv"
+
+[[lean_exe]]
+name = "queens"
+root = "Queens"
+
+[[lean_exe]]
+name = "sim"
+root = "Sim"
+
+[[lean_exe]]
+name = "pretty"
+root = "Pretty"
+
+[[lean_exe]]
+name = "rules"
+root = "Rules"
+
+[[lean_exe]]
+name = "queensceil"
+root = "QueensCeil"
+
+[[lean_exe]]
+name = "rulesceil"
+root = "RulesCeil"
+
+[[lean_exe]]
+name = "textstatsceil"
+root = "TextStatsCeil"
+
+[[lean_exe]]
+name = "rulesceil1"
+root = "RulesCeil1"

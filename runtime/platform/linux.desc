@@ -1,0 +1,2 @@
+platform linux
+groups console args pages clock random files env threads malloc

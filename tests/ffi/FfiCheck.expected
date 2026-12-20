@@ -1,0 +1,24 @@
+tests/ffi/FfiCheck.lean:8:0: ok[ffi.header] ckOpen @[c_ffi ck_open]
+tests/ffi/FfiCheck.lean:9:0: ok[ffi.header] ckClose @[c_ffi ck_close]
+tests/ffi/FfiCheck.lean:10:0: ok[ffi.header] ckReady @[c_ffi ck_ready]
+tests/ffi/FfiCheck.lean:11:0: ok[ffi.header] ckScale @[c_ffi ck_scale]
+tests/ffi/FfiCheck.lean:12:0: ok[ffi.header] ckSetMode @[c_ffi ck_set_mode]
+tests/ffi/FfiCheck.lean:13:0: ok[ffi.header] ckFill @[c_ffi ck_fill]
+tests/ffi/FfiCheck.lean:14:0: ok[ffi.header] ckSize @[c_ffi ck_size]
+tests/ffi/FfiCheck.lean:15:0: ok[ffi.header] ckWatch @[c_ffi ck_watch]
+tests/ffi/FfiCheck.lean:16:0: ok[ffi.header] ckHandle @[c_ffi ck_handle]
+tests/ffi/FfiCheck.lean:17:0: ok[ffi.header] ckStatusIgnored @[c_ffi ck_status]
+tests/ffi/FfiCheck.lean:18:0: ok[ffi.header] malloc @[c_ffi malloc]
+tests/ffi/FfiCheck.lean:19:0: ok[ffi.header] free @[c_ffi free]
+tests/ffi/FfiCheck.lean:21:0: error[ffi.header] ckOpenCount @[c_ffi ck_open]: hpl's prototype `size_t ck_open(const char*, int32_t, int32_t)` has 3 parameters; the header's function has another number, or `ck_open` is no function
+tests/ffi/FfiCheck.lean:22:0: error[ffi.header] ckTicksWidth @[c_ffi ck_ticks]: the result (`Int32`): hpl takes `int32_t`, which needs a signed 4-byte integer
+tests/ffi/FfiCheck.lean:23:0: error[ffi.header] ckFlagsSign @[c_ffi ck_flags]: the result (`Int32`): hpl takes `int32_t`, which needs a signed 4-byte integer
+tests/ffi/FfiCheck.lean:24:0: error[ffi.header] ckReadyInt @[c_ffi ck_ready]: the result (`UInt8`): hpl takes `uint8_t`, which needs an unsigned 1-byte integer
+tests/ffi/FfiCheck.lean:25:0: error[ffi.header] ckStatusBool @[c_ffi ck_status]: the result (`Bool`): hpl takes `uint8_t`, which needs bool
+tests/ffi/FfiCheck.lean:26:0: error[ffi.header] ckConfigInit @[c_ffi ck_config_init]: the result (`Leaner.CPtr`): hpl takes `size_t`, which needs a pointer (any type) or size_t
+tests/ffi/FfiCheck.lean:27:0: error[ffi.header] ckIpos @[c_ffi ck_ipos]: the result (`Vec2`): hpl takes `struct Vec2`, which needs a structure of 8 bytes, alignment 4, whose members of these names, where it has them, are x at 0: float, y at 4: float
+tests/ffi/FfiCheck.lean:28:0: error[ffi.header] ckOpenUSize @[c_ffi ck_open]: the result (`USize`): hpl takes `size_t`, which needs an unsigned 8-byte integer
+tests/ffi/FfiCheck.lean:29:0: error[ffi.header] ckFillDouble @[c_ffi ck_fill]: parameter 1 (`xs : Array.{0} Float`, its elements): leaner passes `const double*`, which needs a pointer to void or to double
+tests/ffi/FfiCheck.lean:30:0: error[ffi.header] ckScalePtr @[c_ffi ck_scale]: parameter 1 (`v : Leaner.CPtr`): leaner passes `size_t`, which needs a pointer (any type) or size_t
+tests/ffi/FfiCheck.lean:31:0: error[ffi.header] ckLog @[c_ffi ck_log]: the header's `ck_log` is variadic: hpl's call passes the fixed parameters only, undefined behaviour in C (no vector-register count on x86-64, the wrong registers on AArch64 Apple); call it through a C function with fixed parameters
+tests/ffi/FfiCheck.lean:32:0: error[ffi.header] ckGone @[c_ffi ck_gone]: the headers declare no function of this name

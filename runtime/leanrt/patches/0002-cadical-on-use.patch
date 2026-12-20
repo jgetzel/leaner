@@ -1,0 +1,22 @@
+--- a/src/runtime/init_module.cpp
++++ b/src/runtime/init_module.cpp
+@@ -14,9 +14,9 @@
+ #include "runtime/mutex.h"
+ #include "runtime/init_module.h"
+ #include "runtime/libuv.h"
+-#include "runtime/cadical.h"
+ 
+ namespace lean {
++extern "C" __attribute__((weak)) void initialize_cadical();
+ // idempotent as it may be called both by the generated `main` and, via `lean_initialize`,
+ // by generated module initializers
+ static bool g_initialized = false;
+@@ -33,7 +33,7 @@
+     initialize_process();
+     initialize_stack_overflow();
+     initialize_libuv();
+-    initialize_cadical();
++    if (initialize_cadical) initialize_cadical();
+ }
+ void initialize_runtime_module() {
+     lean_initialize_runtime_module();

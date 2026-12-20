@@ -1,0 +1,8 @@
+.lake/
+/$HOME/
+target/
+/bench/
+/.alloc-wall/
+__pycache__/
+.vscode/
+.claude/
